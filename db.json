@@ -1,8 +1,23 @@
 {
   "todos": [
     {
-      "id": "340a",
-      "title": "ASD",
+      "id": "b997",
+      "title": "HTML 복습하기!",
+      "completed": true
+    },
+    {
+      "id": "7903",
+      "title": "CSS 복습하기!",
+      "completed": true
+    },
+    {
+      "id": "be2b",
+      "title": "자바스크립트 복습하기1!",
+      "completed": true
+    },
+    {
+      "id": "c468",
+      "title": "자바스크립트 복습하기2!",
       "completed": false
     }
   ],
