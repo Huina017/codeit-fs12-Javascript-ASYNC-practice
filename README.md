@@ -59,3 +59,4 @@ npx json-server db.json --port 4000
 - 입력창에 텍스트를 입력하고 "추가" 버튼을 누르면 새 할 일이 추가된다.
 - "미완료" / "완료됨" 버튼을 누르면 완료 상태가 토글된다.
 - "삭제" 버튼을 누르면 할 일이 삭제된다.
+# codeit-fs12-Javascript-ASYNC-practice
