@@ -50,25 +50,51 @@ function renderTodos(todos) {
 
 // 할 일 목록 불러오기
 async function getTodos() {
-
+  const res = await fetch(BASE_URL);
+  const todos = await res.json();
 }
 
 // 새 할 일 추가하기
 // 완료 후 getTodos()를 호출해서 화면을 갱신하세요.
 async function addTodo(title) {
+  await fetch(BASE_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      title: title,
+      completed: false,
+    }),
+  });
 
+  getTodos();
 }
 
 // 할 일 완료 토글하기
 // 완료 후 getTodos()를 호출해서 화면을 갱신하세요.
 async function toggleTodo(id, completed) {
+  await fetch(`${BASE_URL}/${id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      completed: !completed,
+    }),
+  });
 
+  getTodos();
 }
 
 // 할 일 삭제하기
 // 완료 후 getTodos()를 호출해서 화면을 갱신하세요.
 async function deleteTodo(id) {
+  await fetch(`${BASE_URL}/${id}`, {
+    method: "DELETE",
+  });
 
+  getTodos();
 }
 
 // ============================================

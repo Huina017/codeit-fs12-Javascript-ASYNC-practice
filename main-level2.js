@@ -30,19 +30,79 @@ const todoInputEl = document.getElementById("todo-input");
 // ============================================
 
 async function getTodos() {
+  const res = await fetch(BASE_URL);
+  const todos = await res.json();
 
+  todoListEl.innerHTML = "";
+
+  todos.forEach(todo => {
+    const li = document.createElement("li");
+    li.classList = "todo-item";
+
+    if (todo.completed) {
+      li.classList.add("completed");
+    }
+
+    const span = document.createElement("span");
+    span.className = "title";
+    span.textContent = todo.title;
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.className = "btn-toggle";
+    toggleBtn.textContent = todo.completed ? "완료됨" : "미완료";
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "btn-delete";
+    deleteBtn.textContent = "삭제";
+
+    toggleBtn.addEventListener("click", () => {
+      toggleTodo(todo.id, todo.completed);
+    });
+
+    deleteBtn.addEventListener("click", () => {
+      deleteTodo(todo.id);
+    });
+
+    li.append(span, toggleBtn, deleteBtn);
+    todoListEl.appendChild(li);
+  });
 }
 
 async function addTodo(title) {
+  await fetch(BASE_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      title: title,
+      completed: false,
+    }),
+  });
 
+  getTodos();
 }
 
 async function toggleTodo(id, completed) {
+  await fetch(`${BASE_URL}/${id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      completed: !completed,
+    }),
+  });
 
+  getTodos();
 }
 
 async function deleteTodo(id) {
+  await fetch(`${BASE_URL}/${id}`, {
+    method: "DELETE",
+  });
 
+  getTodos();
 }
 
 // ============================================
